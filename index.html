@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cyber security for port Al Duqm</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;600;800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6efed;--surf:#fff;--ink:#0d2b38;--mute:#5b7480;--line:#cbdad6;--deep:#0d3b4a;--brass:#c99a2e;--ok:#1f8a5b;--bad:#cf3f36;--warn:#b7791f;--okbg:#dff3ea;--badbg:#fbe3e0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0a1b22;--surf:#112a34;--ink:#e3eef0;--mute:#8fa8b1;--line:#1f4350;--deep:#06141a;--okbg:#12382b;--badbg:#42191a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0a1b22;--surf:#112a34;--ink:#e3eef0;--mute:#8fa8b1;--line:#1f4350;--deep:#06141a;--okbg:#12382b;--badbg:#42191a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Hanken Grotesk",sans-serif;line-height:1.1;margin:0}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.btn{background:var(--deep);color:#fff;border:0;border-radius:10px;padding:.7rem 1.1rem;font-weight:700}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.bad{background:var(--bad)}.btn:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{width:100%;background:var(--surf);border:1.5px solid var(--line);border-radius:10px;padding:.65rem .8rem}
+label{display:block;font-weight:700;font-size:.9rem;margin:.9rem 0 .3rem}
+/* login */
+#login{min-height:100vh;display:grid;grid-template-columns:1.2fr 1fr}
+.hero{background:var(--deep);color:#eaf3f1;padding:clamp(1.5rem,5vw,4rem);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:800;letter-spacing:-.03em;max-width:12ch}
+.hero p{max-width:42ch;color:#b6cdd2}
+.stack{display:flex;gap:6px;align-items:flex-end;margin:2rem 0}
+.stack i{display:block;width:34px;border-radius:3px;background:var(--c);height:var(--h);box-shadow:inset 0 0 0 2px rgba(255,255,255,.12),inset 0 8px 0 rgba(255,255,255,.08);transform-origin:bottom;animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*70ms)}
+@keyframes rise{from{transform:scaleY(0)}}
+.form{display:flex;align-items:center;justify-content:center;padding:2rem}.form>div{width:min(100%,380px)}
+.hint{color:var(--mute);font-size:.88rem}
+.otp{display:flex;gap:.5rem}.otp input{text-align:center;font-size:1.4rem;font-weight:700;padding:.6rem 0}
+#err{color:var(--bad);font-weight:700;min-height:1.4em}
+/* app */
+#app{display:none}
+header{background:var(--deep);color:#eaf3f1;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;padding:.9rem clamp(1rem,4vw,2.5rem)}
+header h2{font-size:1.25rem}header select{width:auto;background:#12495a;border-color:#256174;color:#fff}
+nav{display:flex;gap:.3rem;overflow-x:auto;padding:.6rem clamp(1rem,4vw,2.5rem) 0;border-bottom:1.5px solid var(--line)}
+nav button{background:none;border:0;padding:.7rem 1rem;font-weight:700;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--brass)}
+main{padding:clamp(1rem,4vw,2.5rem);max-width:1060px;margin:0 auto}
+.panel{background:var(--surf);border:1.5px solid var(--line);border-radius:16px;padding:1.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.doc{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:1rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.doc:last-child{border:0}.doc h3{font-size:1.05rem}
+.chip{display:inline-block;border-radius:99px;padding:.15rem .65rem;font-size:.82rem;font-weight:700;background:var(--okbg);color:var(--ok)}
+.chip.bad{background:var(--badbg);color:var(--bad)}.chip.lock{background:var(--line);color:var(--mute)}
+code{font:.82rem ui-monospace,monospace;word-break:break-all;color:var(--mute)}
+/* gates */
+.gates{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;margin:1.2rem 0}
+.gate{border:1.5px solid var(--line);border-radius:12px;padding:.7rem .4rem;text-align:center;font-size:.82rem;font-weight:700;transition:.3s}
+.gate b{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto .4rem;background:var(--line)}
+.gate.on{border-color:var(--brass)}.gate.on b{background:var(--brass);box-shadow:0 0 0 6px rgba(201,154,46,.25)}
+.gate.done{border-color:var(--ok)}.gate.done b{background:var(--ok)}
+.log{font-size:.92rem}.log li{display:flex;gap:.8rem;padding:.55rem 0;border-bottom:1px solid var(--line);list-style:none}
+.log time{color:var(--mute);min-width:5.5ch;font-variant-numeric:tabular-nums}.log{padding:0;margin:0}
+dialog{border:0;border-radius:16px;max-width:560px;width:calc(100% - 2rem);background:var(--surf);color:var(--ink);padding:1.4rem}
+dialog::backdrop{background:rgba(5,20,26,.6)}
+.res{padding:.8rem 1rem;border-radius:10px;margin-top:.8rem;font-weight:700}.res.ok{background:var(--okbg);color:var(--ok)}.res.bad{background:var(--badbg);color:var(--bad)}
+@media (max-width:760px){#login{grid-template-columns:1fr}.hero{min-height:46vh}.gates{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<section id="login">
+ <div class="hero">
+  <div><strong style="font-family:'Bricolage Grotesque'">Cyber security for port Al Duqm</strong></div>
+  <div>
+   <div class="stack" aria-hidden="true"></div>
+   <h1>Every document arrives exactly as sent.</h1>
+   <p>One place for Duqm’s contracts, invoices and cargo records. Checked at six gates, signed, encrypted for the quantum era, and logged.</p>
+  </div>
+  <div class="hint" style="color:#8fb0b8">Prototype for the Port of Duqm SEZ · Oman Vision 2040</div>
+ </div>
+ <div class="form"><div>
+  <h2 id="ltitle" style="font-size:1.8rem">Sign in</h2>
+  <div id="s1">
+   <label for="em">Work email</label><input id="em" type="email" value="finance@oman-marine.example" autocomplete="off">
+   <label for="pw">Password</label><input id="pw" type="password" placeholder="Any password works in this demo">
+   <p class="hint">Three wrong one-time codes lock the account.</p>
+   <button class="btn" id="go1" style="width:100%">Continue</button>
+  </div>
+  <div id="s2" hidden>
+   <p>Enter the 6-digit code sent to your phone. <span class="hint">(Demo code: 482913)</span></p>
+   <div class="otp" id="otp"></div>
+   <p id="err" role="alert"></p>
+   <button class="btn" id="go2" style="width:100%">Verify and enter</button>
+  </div>
+ </div></div>
+</section>
+
+<div id="app">
+ <header><h2>Cyber security for port Al Duqm</h2>
+  <div><label for="role" style="display:inline;margin-right:.5rem">Signed in as</label>
+  <select id="role"><option value="fin">Finance officer, Oman Marine</option><option value="agt">Shipping agent, Gulf Freight</option><option value="aud">Port auditor, SEZAD</option></select></div></header>
+ <nav role="tablist"><button role="tab" data-v="vault" aria-selected="true">My documents</button><button role="tab" data-v="send" aria-selected="false">Send a document</button><button role="tab" data-v="drills" aria-selected="false">Attack drills</button><button role="tab" data-v="audit" aria-selected="false">Activity log</button></nav>
+ <main>
+  <div id="vault"></div>
+  <div id="send" hidden>
+   <div class="panel"><h2>Send a document</h2>
+    <label for="dn">Document name</label><input id="dn" value="Invoice INV-2305">
+    <label for="dt">Content</label><textarea id="dt" rows="3">Customer: Duqm Dry Dock. Amount: OMR 12,400. Pay to account ending 7731.</textarea>
+    <label for="to">Recipient company</label><select id="to"><option>Duqm Dry Dock</option><option>Gulf Freight</option></select>
+    <p><button class="btn" id="sendbtn">Send securely</button></p>
+    <div class="gates" id="gates"></div><div id="sendres"></div></div></div>
+  <div id="drills" hidden class="grid">
+   <div class="panel"><h3>Password guessing</h3><p class="hint">An attacker tries stolen passwords against an employee account.</p><button class="btn bad" id="d1">Start attack</button><div id="r1"></div></div>
+   <div class="panel"><h3>Stolen today, read in 2035</h3><p class="hint">An attacker copies an encrypted file and waits for a quantum computer.</p><select id="mode"><option value="c">Classic encryption only</option><option value="h">Hybrid post-quantum encryption</option></select><p><button class="btn bad" id="d2">Fast-forward to 2035</button></p><div id="r2"></div></div>
+   <div class="panel"><h3>Storage failure</h3><p class="hint">The primary vault goes offline during customs clearance.</p><button class="btn bad" id="d3">Take vault offline</button><div id="r3"></div></div>
+  </div>
+  <div id="audit" hidden class="panel"><h2>Activity log</h2><ul class="log" id="log"></ul></div>
+ </main>
+</div>
+
+<dialog id="dlg"><h3 id="dh"></h3><p class="hint">The sender’s signature was made when the file was sent. Edit the text to play a thief changing the payment details, then check again.</p>
+ <textarea id="dbody" rows="4"></textarea><p><code id="dhash"></code></p><div id="dres"></div>
+ <p style="display:flex;gap:.6rem"><button class="btn" id="dcheck">Check signature</button><button class="btn alt" id="dclose">Close</button></p></dialog>
+
+<script>
+const $=s=>document.querySelector(s),sha=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+const docs=[
+{id:"INV-2291",n:"Invoice INV-2291",t:"Customer: Oman Marine. Amount: OMR 48,200. Pay to account ending 4417.",who:["fin","aud"]},
+{id:"CTR-0817",n:"Berth lease contract",t:"Berth 4, 5-year lease, Gulf Freight and Oman Marine. Start 1 Jan 2027.",who:["fin","agt","aud"]},
+{id:"MAN-5530",n:"Cargo manifest MV Salalah",t:"212 containers, steel coils, destination Rotterdam. Customs hold: none.",who:["agt","aud"]}];
+const names={fin:"Finance officer",agt:"Shipping agent",aud:"Port auditor"};let logs=[],wrong=0,bad=0;
+const log=m=>{logs.unshift([new Date().toTimeString().slice(0,5),m]);$("#log").innerHTML=logs.map(l=>`<li><time>${l[0]}</time><span>${l[1]}</span></li>`).join("")};
+const cols=["#c99a2e","#2f7f8f","#cf3f36","#5a8f5a","#8e5a9e","#e0873a"];
+$(".stack").innerHTML=Array.from({length:12},(_,i)=>`<i style="--i:${i};--c:${cols[i%6]};--h:${50+((i*37)%70)}px"></i>`).join("");
+$("#otp").innerHTML=Array.from({length:6},()=>`<input inputmode="numeric" maxlength="1" aria-label="Code digit">`).join("");
+const ds=[...document.querySelectorAll("#otp input")];
+ds.forEach((d,i)=>d.addEventListener("input",()=>{if(d.value&&ds[i+1])ds[i+1].focus()}));
+$("#go1").onclick=()=>{$("#s1").hidden=true;$("#s2").hidden=false;$("#ltitle").textContent="One more check";ds[0].focus()};
+$("#go2").onclick=()=>{const c=ds.map(d=>d.value).join("");
+ if(c==="482913"){$("#login").style.display="none";$("#app").style.display="block";log("Signed in with password and one-time code");render()}
+ else{wrong++;ds.forEach(d=>d.value="");if(wrong>=3){$("#err").textContent="Account locked. The security team has been told.";$("#go2").disabled=true;log("Account locked after 3 wrong codes")}else $("#err").textContent=`That code is wrong. ${3-wrong} tries left.`}};
+async function render(){const r=$("#role").value;
+ $("#vault").innerHTML=`<div class="panel"><h2 style="margin-bottom:.4rem">Documents you can open</h2><p class="hint">You see only what your role allows. Everything else is locked.</p>`+
+ (await Promise.all(docs.map(async d=>{const ok=d.who.includes(r);return `<div class="doc"><div><h3>${d.n}</h3><code>${ok?"SHA-256 "+(await sha(d.sig||d.t)).slice(0,24)+"…":"Encrypted. Not shared with your role."}</code></div><div>${ok?`<span class="chip">Signed</span> <button class="btn alt" data-o="${d.id}">Open</button>`:`<span class="chip lock">Locked</span>`}</div></div>`}))).join("")+`</div>`;
+ document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>open(b.dataset.o))}
+$("#role").onchange=()=>{log("Switched to "+names[$("#role").value]);render()};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));["vault","send","drills","audit"].forEach(v=>$("#"+v).hidden=v!==b.dataset.v)});
+let cur;async function open(id){cur=docs.find(d=>d.id===id);cur.sig=cur.sig||cur.t;cur.hash=cur.hash||await sha(cur.t);$("#dh").textContent=cur.n;$("#dbody").value=cur.t;$("#dhash").textContent="Signed hash: "+cur.hash;$("#dres").innerHTML="";$("#dlg").showModal();log("Opened "+cur.n)}
+$("#dcheck").onclick=async()=>{const h=await sha($("#dbody").value);$("#dres").innerHTML=h===cur.hash?`<div class="res ok">Signature valid. This is exactly what was sent.</div>`:`<div class="res bad">Tampering detected. The text no longer matches the signature, so the file is blocked and the security team is alerted.</div>`;if(h!==cur.hash)log("Tampering detected on "+cur.n)};
+$("#dclose").onclick=()=>$("#dlg").close();
+const G=["Verify sender","Scan content","Encrypt","Sign","Store + backup","Log"];
+$("#gates").innerHTML=G.map(g=>`<div class="gate"><b></b>${g}</div>`).join("");
+$("#sendbtn").onclick=async()=>{const gs=[...document.querySelectorAll(".gate")];gs.forEach(g=>g.className="gate");$("#sendres").innerHTML="";$("#sendbtn").disabled=true;
+ for(const g of gs){g.classList.add("on");await new Promise(r=>setTimeout(r,550));g.className="gate done"}
+ const t=$("#dt").value,id="NEW-"+(1000+docs.length);docs.push({id,n:$("#dn").value,t,who:["fin","agt","aud"],hash:await sha(t)});
+ $("#sendres").innerHTML=`<div class="res ok">Sent to ${$("#to").value}. Encrypted, signed and backed up.</div>`;log(`Sent “${$("#dn").value}” to ${$("#to").value} through all six gates`);$("#sendbtn").disabled=false;render()};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+$("#d1").onclick=async()=>{$("#d1").disabled=true;let h="";for(let i=1;i<=5;i++){h+=`<li><time>try ${i}</time><span>${i<4?"Wrong password":"Blocked: account locked"}</span></li>`;$("#r1").innerHTML=`<ul class="log">${h}</ul>`;await wait(500);if(i===3){log("Account locked after repeated failed logins. Security team alerted.");}}
+ $("#r1").innerHTML+=`<div class="res ok">Locked after 3 tries. The security team received the log and blocked the source.</div>`;$("#d1").disabled=false};
+$("#d2").onclick=()=>{$("#r2").innerHTML=$("#mode").value==="c"?`<div class="res bad">2035: the stolen file is decrypted. Contracts and payment details are exposed.</div>`:`<div class="res ok">2035: the file stays unreadable. The key is wrapped with a post-quantum algorithm as well.</div>`;log("Quantum drill ran: "+($("#mode").value==="c"?"data exposed":"data safe"))};
+$("#d3").onclick=async()=>{$("#r3").innerHTML=`<div class="res bad">Primary vault offline. Switching to backup…</div>`;log("Primary vault offline");await wait(1200);$("#r3").innerHTML=`<div class="res ok">Restored from last verified backup in 1.2 seconds. Signatures still match. No document lost.</div>`;log("Restored from backup, signatures verified")};
+</script></body></html>
